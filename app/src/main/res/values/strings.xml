@@ -14,4 +14,7 @@
     <string name="field_granja_ejemplo">ej. Rancho El Nopal</string>
     <string name="password_show">Mostrar contraseña</string>
     <string name="password_hide">Ocultar contraseña</string>
+    <string name="nav_animals">Mis animales</string>
+    <string name="nav_farmers">Granjeros</string>
+    <string name="nav_profile">Perfil</string>
 </resources>

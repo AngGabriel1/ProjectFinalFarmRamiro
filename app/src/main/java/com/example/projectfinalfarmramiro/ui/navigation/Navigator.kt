@@ -27,6 +27,6 @@ class Navigator(private val backstack: NavBackStack<NavKey>) {
     fun switchTab(tab : TopLevelDestination){
         backstack.clear()
         backstack.add(MyAnimals)
-        if (tab.key != MyAnimals) backStack.add(tab.key)
+        if (tab.key != MyAnimals) backstack.add(tab.key)
     }
 }
