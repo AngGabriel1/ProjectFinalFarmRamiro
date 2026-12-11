@@ -21,6 +21,12 @@ import com.example.projectfinalfarmramiro.ui.components.EdadBadge
 import com.example.projectfinalfarmramiro.ui.components.emojiDe
 import com.example.projectfinalfarmramiro.ui.theme.ProjectFinalFarmRamiroTheme
 import kotlin.math.roundToInt
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.projectfinalfarmramiro.ui.components.ErrorView
+import com.example.projectfinalfarmramiro.ui.components.LoadingView
 
 private const val EDAD_MAX = 30
 
@@ -162,6 +168,36 @@ private fun Campo(
 private fun MensajeError(message: String?) {
     message?.let {
         Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+fun AnimalFormRoute(
+    animalId: Int?,
+    onBack: () -> Unit,
+    onSaved: (Int) -> Unit,
+    viewModel: AnimalFormViewModel = viewModel(factory = AnimalFormViewModel.factory(animalId)),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(state.savedAnimalId) {
+        state.savedAnimalId?.let(onSaved)
+    }
+
+    when {
+        state.isLoading -> LoadingView()
+        animalId != null && state.original == null && state.errorMessage != null ->
+            ErrorView(state.errorMessage!!, onRetry = viewModel::loadAnimal)
+        else -> AnimalFormScreen(
+            state = state,
+            onNombreChange = viewModel::onNameChange,
+            onEspecieChange = viewModel::onSpeciesChange,
+            onRazaChange = viewModel::onBreedChange,
+            onEdadChange = viewModel::onAgeChange,
+            onPesoChange = viewModel::onWeightChange,
+            onSave = viewModel::save,
+            onBack = onBack,
+        )
     }
 }
 

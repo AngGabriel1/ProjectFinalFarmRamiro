@@ -16,6 +16,8 @@ import com.example.projectfinalfarmramiro.ui.components.GranjaField
 import com.example.projectfinalfarmramiro.ui.components.InitialsAvatar
 import com.example.projectfinalfarmramiro.ui.components.LoadingView
 import com.example.projectfinalfarmramiro.ui.theme.ProjectFinalFarmRamiroTheme
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 /** Perfil del granjero. El ViewModel se conecta desde fuera con el estado y los eventos. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -131,6 +133,28 @@ private fun Campo(
         singleLine = true,
         enabled = enabled,
         modifier = Modifier.fillMaxWidth(),
+    )
+}
+@Composable
+fun ProfileRoute(
+    onSessionClosed: () -> Unit,
+    viewModel: ProfileViewModel = viewModel(factory = ProfileViewModel.Factory),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(state.sessionClosed) {
+        if (state.sessionClosed) onSessionClosed()
+    }
+
+    ProfileScreen(
+        state = state,
+        onNombreChange = viewModel::onNombreChange,
+        onEmailChange = viewModel::onEmailChange,
+        onGranjaChange = viewModel::onGranjaChange,
+        onSave = viewModel::save,
+        onLogout = viewModel::logout,
+        onDeleteAccount = viewModel::deleteAccount,
+        onRetry = viewModel::load,
     )
 }
 
