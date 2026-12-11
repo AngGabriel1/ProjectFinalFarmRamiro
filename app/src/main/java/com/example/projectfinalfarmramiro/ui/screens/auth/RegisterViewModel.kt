@@ -38,6 +38,9 @@ class RegisterViewModel(private val authRepository: AuthRepository) : ViewModel(
     fun onEmailChange(nuevoEmail: String) =
         _uiState.update { it.copy(email = nuevoEmail, fieldErrors = it.fieldErrors - "email", errorMenssage = null) }
 
+    fun onGranjaChange(nuevaGranja: String) =
+        _uiState.update { it.copy(granja = nuevaGranja, fieldErrors = it.fieldErrors - "granja", errorMenssage = null) }
+
     fun onPasswordChange(nuevaPassword: String){
         _uiState.update { it.copy(password = nuevaPassword, fieldErrors = it.fieldErrors - "password", errorMenssage = null) }
     }

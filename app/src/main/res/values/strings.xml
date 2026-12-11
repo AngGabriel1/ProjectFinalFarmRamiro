@@ -3,4 +3,15 @@
     <string name="splash_title">Mi Granja</string>
     <string name="splash_tagline">Registra y comparte los animales de tu granja</string>
     <string name="splash_checking">Revisando tu sesión…</string>
+    <string name="register_title">Crear cuenta</string>
+    <string name="register_back">Regresar</string>
+    <string name="register_nombre">Nombre</string>
+    <string name="register_confirmar">Confirmar contraseña</string>
+    <string name="register_coinciden">Coinciden</string>
+    <string name="field_email">Correo electrónico</string>
+    <string name="field_password">Contraseña</string>
+    <string name="field_granja">Nombre de tu granja</string>
+    <string name="field_granja_ejemplo">ej. Rancho El Nopal</string>
+    <string name="password_show">Mostrar contraseña</string>
+    <string name="password_hide">Ocultar contraseña</string>
 </resources>
