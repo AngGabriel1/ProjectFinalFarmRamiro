@@ -1,9 +1,10 @@
 package com.example.projectfinalfarmramiro.data.repository
 
-import com.example.projectfinalfarmramiro.data.safeApiCall
-import com.example.projectfinalfarmramiro.data.remote.GranjaApiService
 import com.example.projectfinalfarmramiro.data.ApiResult
-import com.example.projectfinalfarmramiro.data.remote.dto.AnimalRequest
+import com.example.projectfinalfarmramiro.data.remote.GranjaApiService
+import com.example.projectfinalfarmramiro.data.remote.dto.StoreAnimalRequest
+import com.example.projectfinalfarmramiro.data.remote.dto.UpdateAnimalRequest
+import com.example.projectfinalfarmramiro.data.safeApiCall
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -21,13 +22,14 @@ class AnimalRepository(private val api: GranjaApiService) {
     suspend fun getPorPeso(orden: String) = safeApiCall { api.getAnimalesPorPeso(orden) } // "asc" o "desc"
     suspend fun getAnimal(id: Int) = safeApiCall { api.getAnimal(id) }
 
-    suspend fun create(body: AnimalRequest) = safeApiCall { api.createAnimal(body) }.notificar(AnimalChange.Saved)
+    suspend fun create(body: StoreAnimalRequest) =
+        safeApiCall { api.storeAnimal(body) }.notificar(AnimalChange.Saved)
 
-    suspend fun update(id: Int, body: AnimalRequest) =
+    suspend fun update(id: Int, body: UpdateAnimalRequest) =
         safeApiCall { api.updateAnimal(id, body).animal }.notificar(AnimalChange.Saved)
 
     suspend fun toggleActive(id: Int) =
-        safeApiCall { api.toggleActive(id).animal }.notificar(AnimalChange.Saved)
+        safeApiCall { api.toggleAnimalActive(id).animal }.notificar(AnimalChange.Saved)
 
     suspend fun delete(id: Int) = safeApiCall { api.deleteAnimal(id) }.notificar(AnimalChange.Deleted(id))
 
@@ -35,4 +37,3 @@ class AnimalRepository(private val api: GranjaApiService) {
         if (it is ApiResult.Success) _changes.tryEmit(change)
     }
 }
-

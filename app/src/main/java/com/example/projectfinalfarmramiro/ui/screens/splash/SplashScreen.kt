@@ -1,6 +1,5 @@
 package com.example.projectfinalfarmramiro.ui.screens.splash
 
-import android.window.SplashScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,7 +42,7 @@ fun SplashScreen(
     val isLoggedIn by viewmodel.isLoggedIn.collectAsStateWithLifecycle()
 
     LaunchedEffect(isLoggedIn){
-        isLoggedIn?.let { onResult }
+        isLoggedIn?.let(onResult)
     }
 
     SplashContent()

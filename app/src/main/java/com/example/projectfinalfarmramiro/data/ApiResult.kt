@@ -19,8 +19,8 @@ suspend fun <T> safeApiCall(call: suspend () -> T): ApiResult<T> = try {
 } catch (e: HttpException) {
     val body = e.response()?.errorBody()?.string()
     val parsed = runCatching { Gson().fromJson(body, ApiErrorResponse::class.java) }.getOrNull()
-    // La API usa "messages" en 403/404 y "message" en 401/422
-    val serverMessage = parsed?.messages ?: parsed?.message
+    // ApiErrorResponse ya lee "message" o "messages" (alternate en @SerializedName)
+    val serverMessage = parsed?.message
     val message = when (e.code()) {
         401 -> serverMessage?.takeIf { it != "Unauthenticated." } ?: "Sesión expirada, inicia sesión de nuevo"
         403 -> serverMessage ?: "No tienes permiso para esta acción"

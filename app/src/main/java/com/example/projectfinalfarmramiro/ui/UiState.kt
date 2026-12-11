@@ -21,6 +21,7 @@ data class LoginUiState(
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
     val fieldErrors: Map<String, List<String>> = emptyMap(),
+    val isLoggedIn: Boolean = false, // true => navegar a Mis animales
 )
 
 // Registro (la confirmación de contraseña solo se revisa en la app)

@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.projectfinalfarmramiro.data.ApiResult
 import com.example.projectfinalfarmramiro.data.repository.AuthRepository
-import com.example.projectfinalfarmramiro.ui.UiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,7 +45,7 @@ class RegisterViewModel(private val authRepository: AuthRepository) : ViewModel(
     }
 
     fun onPasswordConfirmationChange(nuevaConfirmationPassword: String){
-        _uiState.update { it.copy(passwordConfirmation = nuevaConfirmationPassword, fieldErrors = it.fieldErrors - "Confirmation Password", errorMenssage = null) }
+        _uiState.update { it.copy(passwordConfirmation = nuevaConfirmationPassword, fieldErrors = it.fieldErrors - "password_confirmation", errorMenssage = null) }
     }
 
     fun register(){
@@ -101,4 +100,3 @@ class RegisterViewModel(private val authRepository: AuthRepository) : ViewModel(
         }
     }
 }
-
