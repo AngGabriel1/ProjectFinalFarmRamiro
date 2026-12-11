@@ -14,5 +14,19 @@ class Navigator(private val backstack: NavBackStack<NavKey>) {
     fun goBack(): Boolean =
        if(backstack.size > 1) {backstack.removeLastOrNull(); true} else false
 
+    fun replaceTop(key: NavKey){
+        backstack.removeLastOrNull()
+        backstack.add(key)
+    }
 
+    fun replaceAll(key: NavKey){
+        backstack.clear()
+        backstack.add(key)
+    }
+
+    fun switchTab(tab : TopLevelDestination){
+        backstack.clear()
+        backstack.add(MyAnimals)
+        if (tab.key != MyAnimals) backStack.add(tab.key)
+    }
 }
