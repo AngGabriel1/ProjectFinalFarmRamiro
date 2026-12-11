@@ -1,7 +1,6 @@
 package com.example.projectfinalfarmramiro.ui.screens.auth
 
 import android.util.Patterns
-import androidx.datastore.preferences.protobuf.Api
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.projectfinalfarmramiro.data.ApiResult
@@ -16,6 +15,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.projectfinalfarmramiro.GranjaApp
 import androidx.lifecycle.viewmodel.initializer
+import com.example.projectfinalfarmramiro.data.remote.dto.RegisterRequest
 data class RegisterUistate(
     val nombre: String = "",
     val email: String = "",
@@ -64,24 +64,24 @@ class RegisterViewModel(private val authRepository: AuthRepository) : ViewModel(
             if(state.password != state.passwordConfirmation) put("password_confirmation", "Las contraseñas no coinciden")
         }
 
-        if(errors.isEmpty()){
+        if(errors.isNotEmpty()){
             _uiState.update { it.copy(fieldErrors = errors) }
             return
         }
 
         _uiState.update { it.copy(isLoading = true, errorMenssage = null, fieldErrors = emptyMap()) }
         viewModelScope.launch {
-            val request = RegisterRequest{
+            val request = RegisterRequest(
                 nombre = nombre,
                 email = email,
                 granja = state.granja.trim().ifEmpty { "Mi granja" },
                 password = state.password
-            }
+            )
 
             when(val result = authRepository.register(request)){
-                is ApiResult.Succes -> _uiState.update { it.copy(isLoading = false, isRegistered = true) }
+                is ApiResult.Success -> _uiState.update { it.copy(isLoading = false, isRegistered = true) }
                 is ApiResult.Error -> _uiState.update {
-                    val apiErrors = result.fieldErrors.mapValue{(_, msgs) -> msgs.first()}
+                    val apiErrors = result.fieldErrors.mapValues{(_, msgs) -> msgs.first()}
                     it.copy(
                         isLoading = false,
                         fieldErrors = apiErrors,
