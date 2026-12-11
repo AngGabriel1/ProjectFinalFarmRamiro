@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewmodel.initializer
+import com.example.projectfinalfarmramiro.GranjaApp
 
 class GranjeroDetailViewModel(
     private val id: Int,
