@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -20,7 +21,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // ▼▼▼ Laravel local (php artisan serve) visto desde el emulador ▼▼▼
+            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8000/api/\"")
+        }
         release {
+            // ▼▼▼ URL del servidor publicado (cámbiala por la tuya) ▼▼▼
+            buildConfigField("String", "BASE_URL", "\"https://tu-dominio.com/api/\"")
             optimization {
                 enable = false
             }
@@ -32,6 +39,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true   // obligatorio para generar BuildConfig.BASE_URL
     }
 }
 
@@ -44,6 +52,30 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.compose.material.icons.extended)
+
+    // ViewModel + StateFlow en Compose
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+
+    // Red: Retrofit + OkHttp + Gson
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging.interceptor)
+
+    // Navegación: Navigation 3
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.kotlinx.serialization.core)
+
+    // Corrutinas
+    implementation(libs.kotlinx.coroutines.android)
+
+    // Persistencia del token
+    implementation(libs.androidx.datastore.preferences)
+
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
